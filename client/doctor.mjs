@@ -31,7 +31,7 @@ async function verify(config,send) {
     return data.result;
   }
   const hello=await invoke('initialize',{protocolVersion:'2025-11-25',capabilities:{},
-    clientInfo:{name:'leantime-team-check',version:'1.0.0'}});
+    clientInfo:{name:'leantime-team-check',version:'1.1.0'}});
   check(hello.serverInfo?.name==='leantime-team' && /^1\.\d+\.\d+$/.test(hello.serverInfo.version)
     && hello.protocolVersion==='2025-11-25','服务不是预期的 Team MCP 1.x，或协议不兼容。');
   await invoke('notifications/initialized',{},true);
@@ -42,12 +42,19 @@ async function verify(config,send) {
     && tools.get('team_schedule').inputSchema?.properties?.changeId
     && tools.get('team_request').inputSchema?.properties?.schedule,
     '工具或参数不完整。检查插件版本，升级后重载 PHP 服务。');
+  const shared=Number(hello.serverInfo.version.split('.')[1])>=1;
+  if(shared)check(tools.get('team_hub')?.inputSchema?.properties?.line
+    && tools.get('team_extend')?.inputSchema?.properties?.direction
+    && tools.get('team_extend')?.inputSchema?.properties?.version
+    && tools.get('team_milestone')?.inputSchema?.properties?.version
+    && tools.get('team_request')?.inputSchema?.properties?.newTask,
+    '当前版本的共享研发工具不完整，请管理员核对服务端安装。');
   const result=await invoke('tools/call',{name:'team_context',arguments:{}});
   check(!result.isError,'身份查询未通过。请管理员核对本人授权和服务配置。');
   const ctx=JSON.parse(result.content[0].text);
   check(Number.isSafeInteger(ctx.actorId) && ctx.actorId>0 && ctx.version===hello.serverInfo.version
     && Array.isArray(ctx.lines) && ctx.lines.length>0,'本人身份、授权范围或版本需要核对。');
-  return '连接正常。Team MCP 1.x 的 25 个必需工具与本人授权已核对。请在自己的客户端确认姓名和项目范围。';
+  return '连接正常。Team MCP '+hello.serverInfo.version+' 的 '+(required.length+Number(shared))+' 个必需工具与本人授权已核对。请在自己的客户端确认姓名和项目范围。';
 }
 
 export async function diagnose(env, send=fetch) {

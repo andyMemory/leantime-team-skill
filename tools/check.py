@@ -20,7 +20,8 @@ SCHEMA = {
     "changes": "projectId afterId? limit?",
     "receipt": "previewId",
     "plan": "line code kind name brief start end leadId? memberIds delivery? goals milestones sprints? tasks",
-    "extend": "projectId goals milestones sprints? tasks",
+    "hub": "line",
+    "extend": "projectId goals milestones sprints? tasks direction? version?",
     "add_task": "projectId milestoneId sprintId? afterIds? title description acceptance ownerId type? impact? hours? start end due?",
     "edit": "projectId taskId title? description? acceptance? statusId? priority? result? replaceRichText?",
     "defect": "projectId taskId impact? containment? cause? correction? prevention? verification? submitForReview?",
@@ -28,11 +29,11 @@ SCHEMA = {
     "subtask": "projectId taskId title description? acceptance?",
     "comment": "projectId taskId text",
     "schedule": "projectId entity objectId reason changeId? sprintId? start? end? due?",
-    "milestone": "projectId title ownerId goalIds afterIds? start end acceptance",
+    "milestone": "projectId title ownerId goalIds afterIds? start end acceptance version?",
     "accept": "projectId milestoneId doneStatusId evidence",
     "sprint": "projectId name start end",
     "progress": "projectId goalId value evidence",
-    "request": "projectId taskId? reason proposal schedule?",
+    "request": "projectId taskId? reason proposal schedule? newTask?",
     "decide": "projectId changeId decision note",
     "control": "projectId action reason",
     "apply": "previewId",
@@ -57,7 +58,7 @@ def contract(path: Path) -> None:
         require(set(spec["required"]) == {key for key in fields.split() if not key.endswith("?")}, name + " required")
         require(item["annotations"]["readOnlyHint"] == (name in READ), name + " read hint")
         require(item["annotations"]["destructiveHint"] == (name == "apply"), name + " write hint")
-    print("PASS service contract: 25 tools, fields, required keys, hints")
+    print(f"PASS service contract: {len(SCHEMA)} tools, fields, required keys, hints")
 
 
 def check() -> None:
@@ -90,7 +91,7 @@ def check() -> None:
                    r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)", r"\b(?:ghp_|github_pat_|ou_|oc_|cli_)\w{10,}",
                    r"(?:projectId|taskId|ownerId)[\"']?\s*[:=]\s*\d+", r"-----BEGIN\b.*PRIVATE KEY-----"):
         require(not re.search(marker, alltext), "Potential site-specific or sensitive value in skill")
-    print("PASS skill structure, static links, SVG safety, 25 tool names and privacy patterns")
+    print(f"PASS skill structure, static links, SVG safety, {len(SCHEMA)} tool names and privacy patterns")
 
 
 if __name__ == "__main__":

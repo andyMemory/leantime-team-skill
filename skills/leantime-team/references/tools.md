@@ -20,18 +20,21 @@
 ## 建项与拆解
 
 - `team_plan` 需要 `line, code, kind, name, brief, start, end, memberIds, goals, milestones, tasks`。`kind` 选 `research` 或 `delivery`。可选 `leadId` 和 `sprints`。成员编号取自可用人员。编号用大写字母、数字及点、下划线或短横线，以字母或数字开头。编号与名称合计不超过 97 字符。
-- `team_extend` 需要 `projectId, goals, milestones, tasks`，可选 `sprints`。只增加一组新的研发工作。
+- `team_hub` 需要 `line`。仅支持统一研发的服务提供这个工具，仅配置指定的经理可首次建立。不能用它另建个人项目。
+- `team_extend` 需要 `projectId, goals, milestones, tasks`，可选 `sprints`。统一研发项目另需 `direction, version`，例如版本 `V1.2`。既有项目先看[共享研发与发布](shared-research.md)。
 - 每组数据用批内唯一 `key`，首字符英文字母，之后可含字母、数字、短横线和下划线，总长不超过 48。关联只在同批使用。保存后使用回执返回的真实编号。
 - `goals` 需要 `key, title, metric, baseline, target, unit, acceptance`。单位选 `number, percent, currency`，计量细节写入指标。不接受空的衡量条件或相同的基线和目标。
 - `milestones` 需要 `key, title, ownerId, goals, start, end, acceptance`，其中 `goals` 是本批目标 key 的列表，`after` 可列同批前置里程碑的 key。
 - `sprints` 需要 `key, name, start, end`。名称不超过 45 字符。
 - `tasks` 需要 `key, milestone, title, description, acceptance, ownerId, start, end`。可选 `sprint, after, due, hours, type`。`milestone`、`sprint` 引用同批对应的 key，`after` 列出前置任务 key。`type` 可取 `task, story, bug`，缺陷另需 `impact`。
 - `delivery` 对象需要 `mode, deliverable, unit, quantity, acceptance, batches`。`mode` 取 `single, batches, firstArticle`。`batches` 每项需要 `milestone, quantity`，首件模式另需 `releaseCriteria`。仅支持正整数批量。
-- `team_milestone` 需要 `projectId, title, ownerId, goalIds, start, end, acceptance`，可选 `afterIds`。使用已有目标和里程碑编号。
+- `team_milestone` 需要 `projectId, title, ownerId, goalIds, start, end, acceptance`，可选 `afterIds`。统一研发还需要 `version`，方向由已有目标确定。
 - `team_sprint` 需要 `projectId, name, start, end`。
 - `team_add_task` 需要 `projectId, milestoneId, title, description, acceptance, ownerId, start, end`。可选 `sprintId, afterIds, hours, due, type, impact`。不要把本批 key 传给已有项目。
 
 ## 任务与变更
+
+统一研发项目申请一级任务时，`team_request` 传 `projectId, reason, proposal, newTask`。`newTask` 采用 `team_add_task` 的字段，去掉 `projectId, ownerId`。不得同传 `taskId` 或 `schedule`。用 `team_decide` 批准时会直接创建该任务。其他申请的批准不会自动改动任务。
 
 前五项均需 `projectId, taskId`。任务文本使用纯文本，不能含尖括号或空白占位。新建和修改时标题建议简短。状态编号以本项目查询结果为准。
 

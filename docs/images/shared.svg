@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="424" viewBox="0 0 1240 424" role="img" aria-labelledby="title desc" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <title id="title">在一个研发项目中持续发布</title>
+  <desc id="desc">目标保持不变，版本各有里程碑。本人可以申请任务，对应方向负责人或项目经理批准后会生成新任务。</desc>
+  <rect width="1240" height="424" rx="26" fill="#f1f7f6"/>
+  <text x="40" y="53" font-size="27" font-weight="700" fill="#11394a">一个目标，两次发布</text>
+  <text x="1197" y="52" text-anchor="end" font-size="18" fill="#47686d">示意｜版本节点沿用同一衡量方法</text>
+  <path d="M337 193H401V135H461M401 193V251H461M799 135H854M799 251H854" stroke="#519e94" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <circle cx="401" cy="193" r="6" fill="#137e78"/>
+  <rect x="40" y="84" width="297" height="217" rx="18" fill="#123d4b"/>
+  <g fill="#a3e5d7" font-size="18" font-weight="600"><text x="65" y="123">方向目标</text></g>
+  <text x="65" y="168" font-size="25" font-weight="700" fill="#fff">缩短处理耗时</text>
+  <text x="65" y="222" font-size="36" fill="#fff" font-weight="700">10 s → 5 s</text>
+  <text x="65" y="270" font-size="17" fill="#cdeae6">连续三轮，比较耗时中位数</text>
+  <g stroke="#c6dfda"><rect x="461" y="84" width="338" height="101" rx="16" fill="#fff"/><rect x="461" y="200" width="338" height="101" rx="16" fill="#fff"/></g>
+  <g fill="#156960" font-size="18" font-weight="700"><text x="484" y="120">[方向-V1.0]　基线复核</text><text x="484" y="236">[方向-V1.1]　提速验收</text></g>
+  <g fill="#415f64" font-size="17"><text x="484" y="157">可以重复得到基线数据</text><text x="484" y="273">实测达到目标，保留记录</text></g>
+  <rect x="854" y="84" width="346" height="101" rx="16" fill="#dbede9"/>
+  <rect x="854" y="200" width="346" height="101" rx="16" fill="#dbede9"/>
+  <g fill="#143d43" font-size="20" font-weight="700"><text x="877" y="121">任务　确定输入样本</text><text x="877" y="237">任务　复测并归档原始数据</text></g>
+  <g font-size="17" fill="#30605e"><text x="877" y="157">核对样本和测量条件</text><text x="877" y="273">主责提交完成依据</text></g>
+  <rect x="40" y="332" width="1160" height="62" rx="14" fill="#fff"/>
+  <text x="64" y="371" font-size="19" fill="#123d4b" font-weight="700">申请一级任务</text>
+  <path d="M220 346V380" stroke="#c6dfda"/>
+  <text x="247" y="371" font-size="18" fill="#26515a">成员提出任务</text><text x="430" y="371" font-size="18" fill="#26515a">方向负责人或经理审批</text><text x="687" y="371" font-size="18" fill="#26515a">批准后创建</text><text x="884" y="371" font-size="18" font-weight="700" fill="#11685e">申请人成为任务主责</text>
+  <path d="M371 364h30l-8 -6m8 6l-8 6 M631 364h30l-8 -6m8 6l-8 6 M821 364h30l-8 -6m8 6l-8 6" fill="none" stroke="#26897d" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

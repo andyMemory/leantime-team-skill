@@ -7,19 +7,33 @@ const expected='context projects people project tasks task changes receipt plan 
 const tools=expected.split(' ').map(name=>({name:'team_'+name,
   annotations:{readOnlyHint:name==='context',destructiveHint:name==='apply'},
   inputSchema:{properties:{[name==='request'?'schedule':'changeId']: {}}}}));
-function server(calls,listing=tools) {
+function server(calls,listing=tools,version='1.0.0') {
   return async(url,opts)=>{
     assert.equal(url,env.LEANTIME_TEAM_URL);
     assert.equal(opts.redirect,'error');
     const {id,method,params}=JSON.parse(opts.body);
     calls.push([method,params?.name]);
     if(method==='notifications/initialized')return new Response(null,{status:202});
-    const data=method==='initialize'?{serverInfo:{name:'leantime-team',version:'1.0.0'},protocolVersion:'2025-11-25'}:
+    const data=method==='initialize'?{serverInfo:{name:'leantime-team',version},protocolVersion:'2025-11-25'}:
       method==='tools/list'?{tools:listing}:
-      {content:[{text:JSON.stringify({actorId:1,version:'1.0.0',name:'private name',lines:[{key:'private key'}]})}]};
+      {content:[{text:JSON.stringify({actorId:1,version,name:'private name',lines:[{key:'private key'}]})}]};
     return Response.json({id,jsonrpc:'2.0',result:data});
   };
 }
+test('checks shared research only on capable versions, rejects incomplete upgrades',async()=>{
+  const updated=structuredClone(tools);
+  updated.push({name:'team_hub',inputSchema:{properties:{line:{}}}});
+  const props=name=>updated.find(t=>t.name===name).inputSchema.properties;
+  props('team_request').newTask={};
+  props('team_milestone').version={};
+  Object.assign(props('team_extend'),{direction:{},version:{}});
+  const good=await diagnose(env,server([],updated,'1.1.0'));
+  assert.equal(good.ok,true);
+  assert(!JSON.stringify(good).includes('private'));
+  delete props('team_request').newTask;
+  assert.equal((await diagnose(env,server([],updated,'1.1.0'))).ok,false);
+  assert.equal((await diagnose(env,server([],tools,'1.1.0'))).ok,false);
+});
 test('checks compatibility and identity without reading project data or printing identity',async()=>{
   const calls=[];
   const result=await diagnose(env,server(calls));

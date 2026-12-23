@@ -18,7 +18,7 @@
 
 ## 三步上手
 
-1. **安装 Skill**　下载 [最新安装包](https://github.com/andyMemory/leantime-team-skill/releases/latest)，解压后把 `leantime-team` 整个文件夹放进个人技能目录。Codex 使用 `~/.agents/skills/`。
+1. **安装 Skill**　下载 [最新安装包](https://github.com/andyMemory/leantime-team-skill/releases/latest)，解压后把 `leantime-team` 整个文件夹放进 Codex 个人目录 `~/.agents/skills/`。只想在一个项目试用，可以改放在该项目根目录下的 `.agents/skills/`。两处选一处。
 2. **连接个人账号**　在 Leantime 的「账户设置 → 个人访问令牌」创建专用令牌。按 [客户端接入说明](docs/setup.md) 配置管理员提供的 HTTPS 地址，路径以 `/mcp/team` 结尾。不要把令牌粘进对话。
 3. **用只读查询验收**　新开会话，发送下面这一句。核对返回的姓名和权限，再开始办理工作。
 

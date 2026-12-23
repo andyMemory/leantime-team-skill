@@ -8,7 +8,15 @@
 
 ## 安装通用 Skill
 
-**适合直接使用**　从 [GitHub Releases](https://github.com/andyMemory/leantime-team-skill/releases/latest) 下载 `leantime-team-版本号.zip` 和对应的 `.sha256` 校验文件，核对 SHA256。把解压出的 `leantime-team` 文件夹放进个人技能目录。注意层级，应能直接看到 `~/.agents/skills/leantime-team/SKILL.md`。已有同名目录时先备份个人修改。
+**直接安装**　从 [GitHub Releases](https://github.com/andyMemory/leantime-team-skill/releases/latest) 下载 `leantime-team-版本号.zip` 和对应的 `.sha256` 校验文件，用 `Get-FileHash` 或 `sha256sum` 核对摘要。下载页中的 `Source code` 是整个仓库的快照。安装时只需把包里的 `leantime-team` 文件夹放到下面一个位置。已有同名目录时先备份个人修改。
+
+| 适用场景 | 安装后能直接看到的文件 |
+| --- | --- |
+| 在本人所有项目使用 | `~/.agents/skills/leantime-team/SKILL.md` |
+| 只在一个可信项目中试用 | `<项目根目录>/.agents/skills/leantime-team/SKILL.md` |
+| 已使用单独的 Codex 配置目录 | `<CODEX_HOME>/skills/leantime-team/SKILL.md` |
+
+新开会话，输入 `$leantime-team`，确认能选到「Leantime 项目协作」。采用项目安装时，从该项目目录启动。Windows 上临时修改 `HOME` 或 `USERPROFILE` 可能仍会读取系统登记的用户目录。需要隔离试用时，优先选择项目安装或已有的独立 `CODEX_HOME`。不要重复安装同名 Skill。
 
 **适合跟随仓库更新**　先拉取仓库，再把技能目录链接至 Codex。以下方式只适用于目标位置不存在时。选择一种安装方法即可。
 
@@ -17,7 +25,7 @@ git clone https://github.com/andyMemory/leantime-team-skill.git
 cd leantime-team-skill
 ```
 
-Windows PowerShell，在仓库根目录执行：
+在 Windows 上，从仓库根目录打开 PowerShell，运行以下命令。
 
 ```powershell
 $skills = Join-Path $HOME '.agents/skills'
@@ -27,7 +35,7 @@ if (Test-Path -LiteralPath $target) { throw '已存在同名技能，请先检�
 New-Item -ItemType Junction -Path $target -Target (Resolve-Path './skills/leantime-team').Path
 ```
 
-macOS 或 Linux，在仓库根目录执行：
+在 macOS 或 Linux 上，从仓库根目录运行以下命令。
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
@@ -108,7 +116,7 @@ node client/doctor.mjs
 
 它会核对 HTTPS 连接、服务版本、25 个必需工具和个人身份授权。唯一调用的业务工具是 `team_context`，不会读取项目或任务，也不打印姓名、站点地址和令牌。它使用当前终端的配置，不能代替客户端本身的身份核对。
 
-发起只读请求“使用 $leantime-team 查看我的身份、产品线和本人任务”。按顺序检查：
+发起只读请求“使用 $leantime-team 查看我的身份、产品线和本人任务”。按以下顺序核对结果。
 
 1. 服务名为 `leantime-team`，有 `team_context`、`team_projects`、`team_tasks` 和 `team_apply`。缺少前缀工具时先确认连接路径和客户端是否读完工具列表。
 2. 身份是自己。成员看不到“可建项”符合预期。项目缺失时，请管理员核对产品线、本人项目成员关系、用户是否在岗和已有项目映射。

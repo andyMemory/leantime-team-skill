@@ -1,0 +1,162 @@
+[CmdletBinding(DefaultParameterSetName='Bridge')]
+param([Parameter(ParameterSetName='Check')][switch]$Check,[Parameter(ParameterSetName='Setup')][switch]$Setup,[Parameter(ParameterSetName='Export')][switch]$Config,
+      [Parameter(ParameterSetName='Network',Mandatory=$true)][switch]$Network,
+      [Parameter(ParameterSetName='Launch',Mandatory=$true)][switch]$Launch,
+      [Parameter(ParameterSetName='Setup')][Parameter(ParameterSetName='Network')][string]$Server)
+$ErrorActionPreference='Stop'
+[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Text.UTF8Encoding]::new($false)
+$exitCode=1
+$phase='files'
+$progressPreference='SilentlyContinue'
+$local=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'LeantimeTeam\LAN-v2'
+$save=Join-Path $local 'identity.dpapi'
+function Write-LocalExamples {
+  $parent=[IO.Directory]::GetParent($PSScriptRoot).FullName
+  $folder=Join-Path $parent '连接示例'
+  if(!(Test-Path -LiteralPath $folder)){[IO.Directory]::CreateDirectory($folder)|Out-Null}
+  if((Get-Item -LiteralPath $folder).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'unexpected link'}
+  $cmd=Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  $parameters=@('-NoLogo','-NoProfile','-NonInteractive','-File',(Join-Path $PSScriptRoot 'Bridge.ps1'))
+  $lines=@('[mcp_servers.leantime_team]',('command = '+($cmd|ConvertTo-Json -Compress)),('args = '+($parameters|ConvertTo-Json -Compress)),'startup_timeout_sec = 45','tool_timeout_sec = 110','tool_input_schema_max_bytes = 40000','','[mcp_servers.leantime_team.tools.team_apply]','approval_mode = "prompt"')
+  $h=@{mcpServers=@{leantime_team=@{command=$cmd;args=$parameters}}}
+  $patch=@('- insert:','    - id: leantime-team-local','      name: "@deepseek-ai/dsh-mcp-client"','      config:','        serverName: leantime_team','        transport: stdio',('        command: '+($cmd|ConvertTo-Json -Compress)),('        args: '+($parameters|ConvertTo-Json -Compress)),'        failOnStartupError: true')
+  $enc=[Text.UTF8Encoding]::new($false)
+  $nl=[Environment]::NewLine
+  $outputs=@{'codex.toml'=(($lines -join $nl)+$nl);'workbuddy.json'=(($h|ConvertTo-Json -Depth 5)+$nl);'dsh.yml'=(($patch -join $nl)+$nl);'stdio.txt'=('命令'+$nl+$cmd+$nl+$nl+'参数（从上到下，每行一项）'+$nl+($parameters -join $nl)+$nl)}
+  foreach($key in $outputs.Keys){
+    $path=Join-Path $folder $key
+    if((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'unexpected link'}
+    [IO.File]::WriteAllText($path,$outputs[$key],$enc)
+  }
+  Write-Host '已生成适合这台电脑的配置片段。没有写入任何 Agent 的全局配置。'
+}
+try{
+  Add-Type -AssemblyName System.Security
+  $hashes=@{
+    # PACKAGE_FILES
+  }
+  if(!$hashes.Count){throw 'release_required'}
+  foreach($key in $hashes.Keys){
+    $path=Join-Path $PSScriptRoot $key
+    if(((Get-Item -LiteralPath $path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -or ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $hashes[$key])){throw 'integrity'}
+  }
+  if($Config){Write-LocalExamples;exit 0}
+  foreach($key in @('LEANTIME_TEAM_URL','LEANTIME_TEAM_DER','NODE_OPTIONS','NODE_TLS_REJECT_UNAUTHORIZED','NODE_EXTRA_CA_CERTS','NODE_USE_SYSTEM_CA','NODE_USE_ENV_PROXY','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NODE_DEBUG','NODE_DEBUG_NATIVE','NODE_V8_COVERAGE','SSLKEYLOGFILE','LEANTIME_TEAM_TOKEN','NODE_PATH','NODE_REDIRECT_WARNINGS','NODE_COMPILE_CACHE')){[Environment]::SetEnvironmentVariable($key,$null,'Process')}
+  # Sandboxed stdio clients may omit PATHEXT. PowerShell 5 needs .EXE to wait for console apps.
+  if(($env:PATHEXT -split ';') -notcontains '.EXE'){$env:PATHEXT='.COM;.EXE;.BAT;.CMD'}
+  $phase='node'
+  $runtime=Get-Command 'node.exe' -CommandType Application -ErrorAction SilentlyContinue | Where-Object {
+    $ver=(Get-Item -LiteralPath $_.Source).VersionInfo
+    $ver.FileMajorPart -eq 24 -and $ver.FileMinorPart -ge 5
+  } | Select-Object -First 1
+  if(!$runtime){
+    $portable=Join-Path $env:LOCALAPPDATA 'LeantimeTeam\Node24\node.exe'
+    if(Test-Path -LiteralPath $portable){
+      $sign=Get-AuthenticodeSignature -LiteralPath $portable
+      if($sign.Status -ne 'Valid' -or $sign.SignerCertificate.Subject -notmatch 'OpenJS Foundation|Node.js Foundation'){throw 'runtime'}
+      $runtime=Get-Command $portable -CommandType Application
+    }
+  }
+  if(!$runtime){[Console]::Error.WriteLine('请从 https://nodejs.org/en/download 安装 Node.js 24.x LTS，最低 24.5。安装后请重新打开窗口。');exit 3}
+  $node=$runtime.Source
+  $nodeInfo=(Get-Item -LiteralPath $node).VersionInfo
+  if($nodeInfo.FileMajorPart -ne 24 -or $nodeInfo.FileMinorPart -lt 5){[Console]::Error.WriteLine('请使用支持独立证书的 Node.js 24.5 或更高的 24.x LTS。');exit 3}
+  if($Launch){
+    $codex=Get-Command 'codex.exe' -CommandType Application -ErrorAction SilentlyContinue|Select-Object -First 1
+    $installed=Join-Path $env:LOCALAPPDATA 'Programs\OpenAI\Codex\bin\codex.exe'
+    if($codex){$installed=$codex.Source}
+    if(!(Test-Path -LiteralPath $installed -PathType Leaf)){[Console]::Error.WriteLine('没有找到 Codex CLI，请按说明用其他客户端或手动合入配置。');exit 8}
+    & $node (Join-Path $PSScriptRoot 'codex.mjs') $installed
+    exit $LASTEXITCODE
+  }
+  $load=([Uri]::new((Join-Path $PSScriptRoot 'lan-init.mjs'))).AbsoluteUri
+  if($Setup -or $Network){
+    $phase='gateway'
+    if(!$Server){$Server=Read-Host '粘贴团队通知中的内网 HTTPS 地址（以 /mcp/team 结尾）'}
+    $env:LEANTIME_TEAM_URL=$Server.Trim()
+    $pin=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'gateway.pin')).Trim()
+    Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'TeamGateway.cs')))
+    $env:LEANTIME_TEAM_DER=[TeamGateway]::ReadCertificate($env:LEANTIME_TEAM_URL,$pin)
+    & $node --import $load --eval 'void 0'
+    if($LASTEXITCODE -ne 0){throw 'pin'}
+    Write-Host '内网网关和证书已核实。'
+    if($Network){exit 0}
+    $phase='personal'
+    Write-LocalExamples
+    Write-Host '在 Leantime 网页的账户设置中打开「个人访问令牌」，为本机创建一枚令牌。'
+    Write-Host '请本人在此处输入。不要把令牌发给 AI、群聊或安装人员。'
+    $secure=Read-Host '个人访问令牌' -AsSecureString
+    $ptr=[IntPtr]::Zero
+    try{
+      $ptr=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+      $bytes=[Text.Encoding]::ASCII.GetBytes([Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr))
+    }finally{
+      if($ptr -ne [IntPtr]::Zero){[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)}
+      $secure.Dispose()
+    }
+  }else{
+    if(!(Test-Path -LiteralPath $save -PathType Leaf)){[Console]::Error.WriteLine('尚未绑定。请在当前 Windows 账号中双击 Setup.cmd。');exit 4}
+    $phase='saved'
+    foreach($f in @($local,$save)){if((Get-Item -LiteralPath $f -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'unexpected link'}}
+    $clear=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($save),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
+    $data=[Text.Encoding]::UTF8.GetString($clear)|ConvertFrom-Json
+    $env:LEANTIME_TEAM_URL=$data.server
+    $env:LEANTIME_TEAM_DER=$data.der
+    $bytes=[Text.Encoding]::ASCII.GetBytes($data.token)
+    $data=$null
+  }
+  $phase='personal'
+  $env:LEANTIME_TEAM_TOKEN=[Text.Encoding]::ASCII.GetString($bytes)
+  if($env:LEANTIME_TEAM_TOKEN -cnotmatch '^[A-Za-z0-9]{40}$'){[Console]::Error.WriteLine('格式不符。请使用系统新建的个人访问令牌。');exit 5}
+  if($Check -or $Setup){
+    $result=& $node --import $load (Join-Path $PSScriptRoot 'identity.mjs')
+    if($LASTEXITCODE -ne 0){throw 'identity'}
+    $env:LEANTIME_TEAM_TOKEN=$null
+    $data=$result|ConvertFrom-Json
+    Write-Host ('已连接团队 MCP，核对了 '+$data.tools+' 个工具。当前账号为 '+$data.who)
+    foreach($scope in $data.lines){ Write-Host ('  '+$scope) }
+    if(!$data.projectCount){Write-Host '账号已连接。当前没有可见的团队项目。加入项目后可以直接查询，无需重装。'}
+    if($Setup){
+      $yes=Read-Host '确认是本人账号后，输入 Y 保存本机连接。其他输入会取消'
+      if($yes -cne 'Y' -and $yes -cne 'y'){Write-Host '已取消，保留原连接。';exit 6}
+      [IO.Directory]::CreateDirectory($local)|Out-Null
+      if((Get-Item -LiteralPath $local -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'unexpected link'}
+      $phase='save'
+      $blob=@{server=$env:LEANTIME_TEAM_URL;der=$env:LEANTIME_TEAM_DER;token=[Text.Encoding]::ASCII.GetString($bytes)}|ConvertTo-Json -Compress
+      $clear=[Text.Encoding]::UTF8.GetBytes($blob)
+      $blob=$null
+      $encrypted=[Security.Cryptography.ProtectedData]::Protect($clear,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
+      $part=Join-Path $local ([Guid]::NewGuid().ToString('N')+'.tmp')
+      [IO.File]::WriteAllBytes($part,$encrypted)
+      if(Test-Path -LiteralPath $save){
+        if((Get-Item -LiteralPath $save -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'unexpected link'}
+        [IO.File]::Replace($part,$save,[System.Management.Automation.Language.NullString]::Value)
+      }else{[IO.File]::Move($part,$save)}
+      Write-Host '已为当前 Windows 用户加密保存。双击 Check.cmd 可重新核对。'
+    }
+    $exitCode=0
+  }else{
+    & $node --import $load (Join-Path $PSScriptRoot 'stdio.mjs')
+    $exitCode=$LASTEXITCODE
+  }
+}catch{
+  $tips=@{
+    'gateway'='未连接团队网关。请检查是否接入公司内网、地址是否完整、系统时间与安装包版本是否正确。'
+    'files'='请从 GitHub Releases 下载并完整解压 Windows 包。文件缺失或已被更改。'
+    'saved'='无法读取本机身份。请在自己的 Windows 账号中重新运行 Setup.cmd。'
+    'personal'='身份核对未完成。请检查账号是否激活、个人令牌和项目授权。旧连接保持原样。'
+    'node'='请从 https://nodejs.org/en/download 安装 Node.js 24.x LTS，最低 24.5。'
+    'save'='未能保存身份。请检查当前用户的本机文件权限。'
+  }
+  [Console]::Error.WriteLine($tips[$phase])
+}finally{
+  $env:LEANTIME_TEAM_URL=$null
+  $env:LEANTIME_TEAM_DER=$null
+  if($clear){[Array]::Clear($clear,0,$clear.Length)}
+  $env:LEANTIME_TEAM_TOKEN=$null
+  if($bytes){[Array]::Clear($bytes,0,$bytes.Length)}
+  if($part -and (Test-Path -LiteralPath $part)){[IO.File]::Delete($part)}
+}
+exit $exitCode

@@ -10,7 +10,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 BASE = Path(__file__).resolve().parent.parent
 ROOT = BASE / "skills" / "leantime-team"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ALLOWED = {
     "SKILL.md", "agents/openai.yaml", "assets/mark.svg", "references/work.md",
     "references/planning.md", "references/review.md", "references/tools.md", "references/shared-research.md",

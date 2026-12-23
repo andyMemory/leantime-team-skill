@@ -7,7 +7,7 @@ const expected='context projects people project tasks task changes receipt plan 
 const tools=expected.split(' ').map(name=>({name:'team_'+name,
   annotations:{readOnlyHint:name==='context',destructiveHint:name==='apply'},
   inputSchema:{properties:{[name==='request'?'schedule':'changeId']: {}}}}));
-function server(calls,listing=tools,version='1.0.0') {
+function server(calls,listing=tools,version='1.0.0',scope={}) {
   return async(url,opts)=>{
     assert.equal(url,env.LEANTIME_TEAM_URL);
     assert.equal(opts.redirect,'error');
@@ -16,7 +16,7 @@ function server(calls,listing=tools,version='1.0.0') {
     if(method==='notifications/initialized')return new Response(null,{status:202});
     const data=method==='initialize'?{serverInfo:{name:'leantime-team',version},protocolVersion:'2025-11-25'}:
       method==='tools/list'?{tools:listing}:
-      {content:[{text:JSON.stringify({actorId:1,version,name:'private name',lines:[{key:'private key'}]})}]};
+      {content:[{text:JSON.stringify({actorId:1,version,name:'private name',lines:[{key:'private key'}],...scope})}]};
     return Response.json({id,jsonrpc:'2.0',result:data});
   };
 }
@@ -30,6 +30,13 @@ test('checks shared research only on capable versions, rejects incomplete upgrad
   const good=await diagnose(env,server([],updated,'1.1.0'));
   assert.equal(good.ok,true);
   assert(!JSON.stringify(good).includes('private'));
+  const empty=await diagnose(env,server([],updated,'1.2.0',{lines:[],accountEnabled:true}));
+  assert.equal(empty.ok,true);
+  assert(empty.message.includes('无需重新安装'));
+  for (const details of [{lines:[]},{lines:[],accountEnabled:false},{lines:null,accountEnabled:true}]) {
+    assert.equal((await diagnose(env,server([],updated,'1.2.0',details))).ok,false);
+  }
+  assert.equal((await diagnose(env,server([],updated,'1.1.0',{lines:[],accountEnabled:true}))).ok,false);
   delete props('team_request').newTask;
   assert.equal((await diagnose(env,server([],updated,'1.1.0'))).ok,false);
   assert.equal((await diagnose(env,server([],tools,'1.1.0'))).ok,false);

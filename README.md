@@ -5,7 +5,8 @@
 <p align="center">
   <a href="docs/quickstart.md"><b>快速开始</b></a> ·
   <a href="docs/team-guide.pdf">三页图解</a> ·
-  <a href="https://github.com/andyMemory/leantime-team-skill/releases/latest">下载通用 Skill</a> ·
+  <a href="https://github.com/andyMemory/leantime-team-skill/releases/latest/download/LeantimeTeam-Windows.zip"><b>下载 Windows 完整包</b></a> ·
+  <a href="https://github.com/andyMemory/leantime-team-skill/releases/download/v1.2.0/leantime-team-1.2.0.zip">仅下载 Skill</a> ·
   <a href="docs/permissions.md">权限和审批</a> ·
   <a href="docs/web-tasks.md">网页操作</a> ·
   <a href="https://github.com/andyMemory/leantime-team-skill/issues/new?template=feedback.yml">提 Issue</a>
@@ -13,37 +14,25 @@
 
 # 用对话处理 Leantime 项目
 
-员工可以问“这周我负责的任务里，哪些需要别人先交接？”产品负责人可以从一个待验证的想法开始，把目标、验收节点和第一轮任务整理成建项预览。项目经理可以比较当前计划和批准时的日期，再决定是否改期。
+想知道「这周我该先做哪件事」，可以直接问 AI。要把一次评审拆成计划，也可以让它查已有目标、列出里程碑，再把每项任务的主责、时间和验收条件整理给你确认。
 
-**Skill** 引导你把目标、里程碑、负责人和验收条件写清楚。需要查实时进度或保存修改时，**Team MCP** 会按你本人的项目权限执行。
+**Skill** 帮你把需求说清楚，**团队 MCP** 用你的个人账号查询和提交。启用个人自助接入的团队里，普通成员、负责人和经理都能使用。没有加入项目也可以完成绑定。
 
-| 使用方式 | 从这里开始 |
+## 快速开始
+
+| 你想怎么用 | 从这里开始 |
 | --- | --- |
-| 管理员发了 Windows 内网包 | [首次绑定与客户端配置](docs/quickstart.md) · 包里已有 Skill，完整解压后运行 `Setup.cmd` 和 `Check.cmd` |
-| 想先看 Codex CLI、DeepSeek Harness、WorkBuddy 或豆包工作怎么用 | [三页图解 PDF](docs/team-guide.pdf) · [各工具的接入方式与实测范围](docs/quickstart.md#哪些-ai-工具能用) |
-| 想给自己的团队配置服务 | [通用接入指南](docs/setup.md) · [工具速查](skills/leantime-team/references/tools.md) |
-| 只用网页更新进展 | [从原看板打开任务、转交或拆子任务](docs/web-tasks.md) |
+| 让电脑上的 AI 帮忙安装 | [复制这段安装指令](docs/agent-install.md)，让它完成下载、核验和配置 |
+| Windows 上查任务、改进度 | [下载 Windows 完整包](https://github.com/andyMemory/leantime-team-skill/releases/latest/download/LeantimeTeam-Windows.zip) · [校验文件](https://github.com/andyMemory/leantime-team-skill/releases/latest/download/LeantimeTeam-Windows.zip.sha256) · [三步连接](docs/quickstart.md) |
+| 先用 AI 整理计划草稿 | [只下载 Skill](https://github.com/andyMemory/leantime-team-skill/releases/download/v1.2.0/leantime-team-1.2.0.zip)，适合支持技能导入的工具 |
+| 已有其他 MCP 客户端 | [手动连接指南](docs/setup.md) · [工具速查](skills/leantime-team/references/tools.md) |
+| 习惯用网页 | [在任务看板更新、转交和拆子任务](docs/web-tasks.md) |
 
-GitHub 的通用包只提供 Skill。可以先用它整理草稿，接入实时服务还需要管理员提供的地址和本人账号。仓库另有可选的[本地接入工具](client/stdio.mjs)。
+**Windows 完整包已经含有 Skill 和连接程序。** 准备 [Node.js 24.x LTS](https://nodejs.org/en/download)（至少 24.5），连上团队内网，完整解压。双击 `Setup.cmd`，粘贴团队通知中的连接地址，核实网关后，在本机隐藏输入框填写自己的个人令牌。双击 `Check.cmd` 复查。
 
-## 从 GitHub 安装通用 Skill
+安装好 Codex CLI 可以直接双击 `Start-Codex.cmd`。DeepSeek Harness 和 WorkBuddy 可使用安装后生成的配置。豆包工作可先试用 Skill 整理草稿。[查看各工具的具体用法和验证范围](docs/quickstart.md#哪些-ai-工具能用)。
 
-1. **安装 Skill**　下载 [最新安装包](https://github.com/andyMemory/leantime-team-skill/releases/latest)，解压后把 `leantime-team` 整个文件夹放进 Codex 个人目录 `~/.agents/skills/`。只想在一个项目试用，可以改放在该项目根目录下的 `.agents/skills/`。两处选一处。
-2. **连接个人账号**　在 Leantime 的「账户设置 → 个人访问令牌」创建专用令牌。按 [客户端接入说明](docs/setup.md) 配置管理员提供的 HTTPS 地址，路径以 `/mcp/team` 结尾。不要把令牌粘进对话。
-3. **用只读查询验收**　新开会话，发送下面这一句。核对返回的姓名和权限，再开始办理工作。
-
-> 使用 $leantime-team 告诉我当前是谁、能在哪些范围建项目，列出我负责的未完成任务。只查询。
-
-<details>
-<summary><b>想直接从 GitHub 拉取？</b></summary>
-
-```sh
-git clone https://github.com/andyMemory/leantime-team-skill.git
-```
-
-只需安装仓库里的 [skills/leantime-team](skills/leantime-team)。支持 Streamable HTTP 和个人 Bearer 令牌的客户端可以直连。只支持 stdio 的客户端可使用 [可选接入工具](client/stdio.mjs)，需要 Node.js 24，无需安装 npm 包。更新前先看 [版本记录](CHANGELOG.md)。
-
-</details>
+> 用 Leantime 只查我的姓名、能看到的项目和本周由我负责的未完成任务。按到期日排序，不要修改任何内容。
 
 ## 可以直接这样问
 
@@ -66,18 +55,18 @@ git clone https://github.com/andyMemory/leantime-team-skill.git
 
 ## 谁能做什么
 
-下表说明团队 MCP 的权限。主任务可以直接归到里程碑下，子任务由主任务拆出。具体申请、审批和转交示例见[任务权限说明](docs/permissions.md)。
+团队 MCP 每次操作都会核对项目成员关系和本人角色。已激活的个人账号可以连接，能看的项目取决于团队开放范围和本人已加入的项目。主任务可以直接归到里程碑下，子任务由主任务拆出。具体申请、审批和转交示例见[任务权限说明](docs/permissions.md)。
 
 | 操作 | 成员 | 产品负责人 | 项目经理 |
 | --- | :---: | :---: | :---: |
 | 看本人已加入、获授权的项目 | ✓ | ✓ | ✓ |
 | 修改任务内容、状态、缺陷，转交或拆子任务 | 仅本人主责 | 仅本人主责 | 仅本人主责 |
 | 评论、申请变更 | 按权限 | 按权限 | 按权限 |
-| 在授权产品线建项目 | — | ✓ | ✓ |
+| 在允许立项的产品线建项目 | — | 需有建项权 | 需有建项权 |
 | 拆解目标、里程碑和执行任务 | — | 本人负责且未锁定 | 授权项目 |
 | 调整研发项目、里程碑与迭代日期 | — | 本人负责且未锁定 | 授权项目 |
 | 修改已有任务的起止、截止或迭代 | 仅本人主责，需批准 | 仅本人主责，按规划权处理 | 仅本人主责 |
-| 申请新的主任务 | 申请本人负责 | 可申请 | 可申请 |
+| 在统一研发项目申请新的主任务 | 申请本人负责 | 可申请 | 可申请 |
 | 审核主任务申请 | — | 本方向 | 授权项目 |
 | 调整交付节点、批准基准、处理其他申请、关闭项目 | — | — | 授权项目 |
 
@@ -85,7 +74,7 @@ git clone https://github.com/andyMemory/leantime-team-skill.git
 
 **需要延期时**，任务主责提出具体时间，经理批准后，主责按原方案确认执行。经理无法直接改动同事的任务。主责本人已有相应规划权时，可以直接准备本人任务的改期预览。
 
-同一个人可以在一条产品线负责立项，在另一项目里作为普通成员参与。实际权限取决于服务配置、当前项目成员关系、原生权限和任务主责。只读或已关闭的项目不能通过这套工具写入。
+接入已有项目不自动获得新建项目权限。同一个人可以在一条产品线负责立项，在另一项目里作为普通成员参与。实际权限取决于服务配置、当前项目成员关系、原生权限和任务主责。只读或已关闭的项目不能通过这套工具写入。
 
 ## 立项时会问什么
 

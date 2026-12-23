@@ -1,0 +1,19 @@
+Leantime 团队协作 1.2  ·  Windows 快速开始
+
+1. 连上团队内网，把整个 LeantimeTeam 文件夹解压到自己的固定目录。
+   请使用 Node.js 24.x LTS，最低 24.5。官方下载 https://nodejs.org/en/download
+2. 双击 Setup.cmd，粘贴团队通知中的 HTTPS 地址。程序会先检查服务证书。
+   在 Leantime 网页进入「账户设置 → 个人访问令牌 → 创建令牌」，为本机单独创建。
+   只在安装窗口的隐藏输入处粘贴令牌，核对姓名后输入 Y。请勿把令牌交给 AI。
+3. 双击 Check.cmd。看到本人姓名和 26 个工具即表示连接成功。没有加入开放项目时，列表可以为空。
+4. 使用已登录的 Codex CLI 可双击 Start-Codex.cmd。其他客户端请查看「连接示例」和 team-guide.pdf。
+   已带 workspace 下的 Skill。客户端需要单独上传技能时，用包内的 leantime-team-1.2.0.zip。
+
+首次提问
+“用 Leantime 只读核对我是谁、能看到哪些项目、这周有哪些由我负责的任务。不要修改任何内容。”
+
+Network.cmd 只核对内网证书，不读取账号。Config.cmd 根据当前目录重新生成连接示例。
+更换设备或停止使用时，在账户设置撤销原设备的令牌。
+快速开始 https://github.com/andyMemory/leantime-team-skill/blob/main/docs/quickstart.md
+问题和建议 https://github.com/andyMemory/leantime-team-skill/issues
+公开反馈请去掉内网地址、令牌、项目资料、同事和客户信息。

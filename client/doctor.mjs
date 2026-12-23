@@ -20,7 +20,7 @@ async function verify(config,send) {
       headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream',
         Authorization:'Bearer '+config.token,...method==='initialize'?{}:{'MCP-Protocol-Version':'2025-11-25'}},body
     });
-    check(response.status!==401 && response.status!==403,'身份未获授权。检查个人令牌、账号状态和产品线名单。');
+    check(response.status!==401 && response.status!==403,'身份未获授权。检查个人令牌、账号是否激活和团队服务地址。');
     check(response.status!==503,'服务配置暂不可用。请管理员检查授权表与文件权限。');
     check(response.status!==404,'未找到团队入口。检查地址是否以 /mcp/team 结尾，插件是否已启用。');
     check(response.ok,'服务未能处理检查请求。请管理员检查入口、代理和版本。');
@@ -31,7 +31,7 @@ async function verify(config,send) {
     return data.result;
   }
   const hello=await invoke('initialize',{protocolVersion:'2025-11-25',capabilities:{},
-    clientInfo:{name:'leantime-team-check',version:'1.1.0'}});
+    clientInfo:{name:'leantime-team-check',version:'1.2.0'}});
   check(hello.serverInfo?.name==='leantime-team' && /^1\.\d+\.\d+$/.test(hello.serverInfo.version)
     && hello.protocolVersion==='2025-11-25','服务不是预期的 Team MCP 1.x，或协议不兼容。');
   await invoke('notifications/initialized',{},true);
@@ -53,7 +53,8 @@ async function verify(config,send) {
   check(!result.isError,'身份查询未通过。请管理员核对本人授权和服务配置。');
   const ctx=JSON.parse(result.content[0].text);
   check(Number.isSafeInteger(ctx.actorId) && ctx.actorId>0 && ctx.version===hello.serverInfo.version
-    && Array.isArray(ctx.lines) && ctx.lines.length>0,'本人身份、授权范围或版本需要核对。');
+    && Array.isArray(ctx.lines) && (ctx.lines.length>0 || (Number(ctx.version.split('.')[1])>=2 && ctx.accountEnabled===true)),'本人身份、授权范围或版本需要核对。');
+  if(!ctx.lines.length)return '账号已连接。当前没有可见的团队项目，加入项目后再查询即可，无需重新安装。';
   return '连接正常。Team MCP '+hello.serverInfo.version+' 的 '+(required.length+Number(shared))+' 个必需工具与本人授权已核对。请在自己的客户端确认姓名和项目范围。';
 }
 

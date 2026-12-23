@@ -1,0 +1,12 @@
+dist/
+node_modules/
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.log
+*.zip
+*.sha256

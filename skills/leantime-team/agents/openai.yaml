@@ -1,0 +1,6 @@
+interface:
+  display_name: "Leantime 项目协作"
+  icon_large: "./assets/mark.svg"
+  brand_color: "#04675F"
+  short_description: "按当前权限查任务、跟进缺陷，按目标和里程碑引导研发与交付立项"
+  default_prompt: "使用 $leantime-team 列出我负责的未完成任务，按截止时间排序，标出阻塞项。"

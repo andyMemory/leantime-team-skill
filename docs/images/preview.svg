@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="438" viewBox="0 0 1240 438" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">转交任务的操作示意</title>
+  <desc id="desc">用户要将任务交给同组成员。助手先确认人选，预览主责变化和不变的字段。本人明确同意后，服务再验权限并回读。</desc>
+  <rect width="1240" height="438" rx="24" fill="#eff5f3"/>
+  <rect x="34" y="32" width="638" height="374" rx="20" fill="#fff" stroke="#ceded9"/>
+  <text x="66" y="82" font-size="25" font-weight="700" fill="#163c42">一次任务转交</text>
+  <text x="633" y="81" font-size="18" fill="#587374" text-anchor="end">对话示意</text>
+  <rect x="217" y="111" width="422" height="61" rx="18" fill="#e5f4ef"/>
+  <text x="242" y="150" font-size="22" fill="#164d48">这项任务转给同组同事，日期不变。</text>
+  <g transform="translate(66 194) scale(.68)" color="#d5ffeb">
+    <rect width="64" height="64" rx="16" fill="#0d625b"/><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 17h11a9 9 0 0 1 9 9v12a9 9 0 0 0 9 9h9M33 32l13-14"/>
+      <circle cx="13" cy="17" r="6" fill="#0d625b"/>
+      <circle cx="51" cy="47" r="6" fill="#0d625b"/>
+      <path d="m43 15 5 5 10-11" stroke="#ffcc66"/>
+    </g>
+  </g>
+  <g fill="#233f43" font-size="22">
+    <text x="130" y="224">已核对接手人和项目。转交后，你将失去</text>
+    <text x="130" y="258">主责编辑权，子任务仍由原负责人处理。</text>
+    <text x="130" y="300" fill="#04675f" font-weight="600">确认按这份预览转交吗？</text>
+  </g>
+  <rect x="441" y="325" width="198" height="54" rx="16" fill="#0d625b"/>
+  <text x="540" y="360" font-size="21" text-anchor="middle" font-weight="600" fill="white">确认，按预览转交</text>
+  <rect x="698" y="32" width="508" height="374" rx="20" fill="#0b363b"/>
+  <text x="734" y="84" fill="#f5fff8" font-size="25" font-weight="700">变更预览</text>
+  <rect x="1048" y="54" width="121" height="40" rx="20" fill="#fadea1"/><text x="1109" y="81" font-size="18" text-anchor="middle" fill="#624317" font-weight="600">等待确认</text>
+  <g stroke="#336064" stroke-width="1"><path d="M734 115h435M734 179h435M734 242h435M734 305h435"/></g>
+  <g font-size="21" fill="#add2cb"><text x="734" y="156">主责</text><text x="734" y="220">起止和截止</text><text x="734" y="283">子任务</text></g>
+  <g text-anchor="end" font-size="21" fill="#fff"><text x="1169" y="156">本人 → 已核对的接手人</text><text x="1169" y="220">不变</text><text x="1169" y="283">不变</text></g>
+  <circle cx="751" cy="354" r="15" fill="#9be5c8"/><path d="m744 354 5 5 9-11" stroke="#164f4d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="781" y="362" font-size="20" fill="#b8f3df">提交时复核身份和当前主责</text>
+</svg>

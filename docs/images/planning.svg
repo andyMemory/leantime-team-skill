@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="396" viewBox="0 0 1240 396" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">两类项目如何拆解</title>
+  <desc id="desc">研发看指标、里程碑、任务和实测值。交付看交付物、分批日期、交接与验收。</desc>
+  <rect width="1240" height="396" rx="26" fill="#f2f7f6"/>
+  <text x="36" y="55" font-size="28" font-weight="700" fill="#123b41">建项时，先选验收方式</text>
+  <text x="1190" y="53" font-size="19" font-weight="600" text-anchor="end" fill="#46645f">PLANNING  /  01–04</text>
+  <g transform="translate(36 90)">
+    <rect width="136" height="122" rx="16" fill="#0b645c"/>
+    <path d="M45 48l15-13 14 7 18-19m-12 0h12v12" stroke="#acffdb" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="68" y="93" font-weight="700" font-size="27" text-anchor="middle" fill="#fff">研发</text>
+  </g>
+  <g transform="translate(36 236)">
+    <rect width="136" height="122" rx="16" fill="#ffdf94"/>
+    <path d="m68 18 20 10v21L68 59 48 49V28zM48 28l20 10 20-10M68 38v21M58 23l20 10" fill="none" stroke="#6c4713" stroke-width="3" stroke-linejoin="round"/>
+    <text x="68" y="93" font-weight="700" font-size="27" text-anchor="middle" fill="#5a3b12">交付</text>
+  </g>
+  <g transform="translate(192 90)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#bbdfd6" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#09816f"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">目标</text>
+    <text x="18" y="87" font-size="19" fill="#405660">用什么指标验收？</text>
+    <path d="M232 57h11m-5-5 5 5-5 5" stroke="#6b817f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(442 90)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#bbdfd6" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#09816f"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">里程碑</text>
+    <text x="18" y="87" font-size="19" fill="#405660">哪些结果需要复核？</text>
+    <path d="M232 57h11m-5-5 5 5-5 5" stroke="#6b817f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(692 90)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#bbdfd6" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#09816f"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">任务</text>
+    <text x="18" y="87" font-size="19" fill="#405660">谁负责，何时完成？</text>
+    <path d="M232 57h11m-5-5 5 5-5 5" stroke="#6b817f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(942 90)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#bbdfd6" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#09816f"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">实测</text>
+    <text x="18" y="87" font-size="19" fill="#405660">指标实际改善多少？</text>
+
+  </g>
+  <g transform="translate(192 236)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#e9d8b2" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#c08225"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">交付物</text>
+    <text x="18" y="87" font-size="19" fill="#405660">交什么，交多少？</text>
+    <path d="M232 57h11m-5-5 5 5-5 5" stroke="#6b817f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(442 236)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#e9d8b2" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#c08225"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">批次</text>
+    <text x="18" y="87" font-size="19" fill="#405660">每批在哪天放行？</text>
+    <path d="M232 57h11m-5-5 5 5-5 5" stroke="#6b817f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(692 236)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#e9d8b2" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#c08225"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">交接</text>
+    <text x="18" y="87" font-size="19" fill="#405660">谁检验，谁签收？</text>
+    <path d="M232 57h11m-5-5 5 5-5 5" stroke="#6b817f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(942 236)">
+    <rect width="226" height="122" rx="15" fill="#ffffff" stroke="#e9d8b2" stroke-width="1.5"/>
+    <circle cx="26" cy="34" r="7" fill="#c08225"/>
+    <text x="44" y="43" font-size="26" font-weight="700" fill="#102f36">验收</text>
+    <text x="18" y="87" font-size="19" fill="#405660">签收与放行有依据吗？</text>
+
+  </g>
+</svg>

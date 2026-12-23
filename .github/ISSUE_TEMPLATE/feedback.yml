@@ -1,0 +1,61 @@
+name: 使用问题或改进建议
+description: 反馈 Leantime 团队 MCP、Skill、网页操作或文档中的问题。
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容对所有人公开。** 请用虚构示例描述问题，先[查找相似反馈](https://github.com/andyMemory/leantime-team-skill/issues)。
+        请勿提供令牌、姓名、站点地址、私有配置、真实业务内容、日志或原始截图。开通账号、权限调整或安全问题请私下联系管理员。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 在哪一步遇到问题？
+      options:
+        - 安装或连接
+        - 查询、更新或转交任务
+        - 目标、里程碑或计划
+        - 权限或审批
+        - 网页操作
+        - 使用文档
+        - 功能建议或其他
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: 使用了什么工具和版本？
+      description: 写明客户端、系统和版本，找不到版本可以写未知。
+      placeholder: 例如 Windows 11，Codex CLI，Skill 1.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 你做了什么？
+      description: 请用虚构数据说明操作步骤或使用场景，必要时附一句脱敏后的提问。
+      placeholder: 在示例项目里打开我负责的一条主任务，想拆出「复核样本」。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 希望看到什么结果？
+      placeholder: 希望先显示子任务标题和负责人，等我确认。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么？
+      description: 如有报错，只写脱敏后的提示和是否已保存。功能建议可描述现在的不便。
+      placeholder: 未显示预览，刷新后也看不到子任务。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 发布前确认
+      options:
+        - label: 我已检查标题和正文，没有包含凭据、内部资料或个人信息。
+          required: true

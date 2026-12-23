@@ -1,5 +1,7 @@
 # 连接自己的 Leantime 账号
 
+> 如果已收到包含 `Setup.cmd` 的 Windows 内网包，请先看[三步快速开始](quickstart.md)。下面的步骤适合自行配置通用客户端。遇到问题可[提交脱敏反馈](https://github.com/andyMemory/leantime-team-skill/issues/new?template=feedback.yml)。
+
 ## 确认服务可用
 
 请向管理员取得完整的 Team MCP 地址，以及本人已获授权的范围。服务端需要额外安装 Team MCP 插件。Leantime 个人设置里展示的通用 `/mcp` 地址和 `/mcp/team` 是两个入口。本指南使用后者。核对 HTTPS 域名后再输入个人令牌。不要将凭据放在 URL、仓库、聊天、截图或命令行参数中。

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>用 AI 处理 Leantime 任务 · 三页快速开始</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#143641;--teal:#036961;--mint:#e9f6f0;--gray:#4b626b;--edge:#d4e3e0;--lime:#ceef7c;--paper:#fff}
+html,body,h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.62;color:var(--ink);background:#e7edec;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.paper{position:relative;background:white;margin:22px auto;width:210mm;height:296.8mm;padding:11mm 13mm 0;break-after:page;box-shadow:0 4px 28px #14364117}
+.paper:last-of-type{break-after:auto} @media print{body{background:white}.paper{margin:0;box-shadow:none}}
+header,footer,.row,.client strong,.aside,.label{display:flex;align-items:center;justify-content:space-between}
+header{font-size:13px;font-weight:bold;height:39px;padding-bottom:15px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px;font:bold 18px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.3px}
+.brand span{font-size:12px;letter-spacing:1.7px;color:var(--teal);margin-left:6px;border-left:1px solid #b6ccc8;padding:2px 0 2px 15px}
+header .page-num{color:var(--teal);font:bold 14px "Segoe UI",Arial,sans-serif;letter-spacing:1px}
+header .page-num em{font-style:normal;color:#647d82}
+footer{position:absolute;bottom:9mm;left:13mm;right:13mm;border-top:1px solid var(--edge);padding-top:13px;color:var(--gray);font-size:12.5px}
+footer a{text-decoration:none;color:var(--gray);font-weight:600}
+footer i{background:var(--edge);border-radius:3px;width:23px;height:5px;display:inline-block;margin-left:4px;vertical-align:middle}footer .on{background:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+b,strong,h1,h2,h3{font-weight:700}
+main{padding-top:27px}.eyebrow{color:var(--teal);font-size:13px;font-weight:bold;letter-spacing:1.2px}
+h1{font-size:34px;line-height:1.34;letter-spacing:-.8px;margin:7px 0 10px}
+.lede{font-size:16px;color:var(--gray);line-height:1.67}
+h2{margin:24px 0 13px;font-size:21px;line-height:1.4;letter-spacing:-.3px}
+h3{font-size:16.5px;line-height:1.5;margin-bottom:5px}
+p{overflow-wrap:break-word}
+code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.98em;font-weight:bold;color:#005c58;white-space:nowrap}
+.dark{background:#103c44;color:white;padding:21px 25px 22px;border-radius:15px;margin-top:22px;position:relative}
+.dark a,.dark .label{color:var(--lime)}.dark a{font-size:14px;font-weight:bold}.dark .label{font-size:13px;font-weight:700}
+.dark blockquote{color:#fff;font-size:19px;font-weight:600;line-height:1.7;margin-top:7px}
+.dark p{margin-top:7px;color:#d4e7e5;font-size:14.5px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{border:1px solid var(--edge);border-radius:12px;padding:16px 18px}
+.card:first-child{background:var(--mint);border-color:#d6eae2}.card p,.step p,.client p{color:#38545d;font-size:14.6px}
+.steps{list-style:none}.step{display:grid;grid-template-columns:38px auto;gap:11px;align-items:start;padding:13px 0;border-bottom:1px solid #deebe8}
+.step:first-child{padding-top:0}.step:last-child{border-bottom:0;padding-bottom:0}
+.step .number{display:grid;place-items:center;width:32px;height:32px;background:var(--mint);color:var(--teal);font:bold 17px "Segoe UI",sans-serif;border-radius:11px;margin-top:2px}
+.step h3{margin-bottom:3px}
+.aside{display:block;margin-top:20px;padding:14px 18px;border-left:4px solid #eeb55e;border-radius:2px 9px 9px 2px;background:#fff6e6;font-size:14px;color:#654920}
+.clients{display:grid;gap:12px;margin-top:23px}
+.client{padding:13px 19px;border:1px solid var(--edge);border-radius:11px}
+.client strong{font-size:17.5px;margin-bottom:6px}.client mark{font-size:12.5px;line-height:1.75;padding:2px 10px;color:#116157;background:#e2f4eb;border-radius:6px}
+.client .pending{color:#805211;background:#fff2d9}.client .skill{color:#355473;background:#eaf1f7}
+.path{background:#edf6f4;color:#125b57;display:flex;gap:8px;align-items:center;padding:12px 17px;border-radius:10px;font-size:14.5px;font-weight:600;margin-top:15px}
+.path span{flex:1;text-align:center}.path i{font-style:normal;color:#609c91}
+.prompt{padding:12px 0;display:grid;grid-template-columns:115px 1fr;gap:13px;border-bottom:1px solid var(--edge);font-size:14.8px}
+.prompt b{color:var(--teal)}.prompt:last-child{border-bottom:0}.prompt:first-child{padding-top:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:20px}
+.phase{background:var(--mint);padding:13px 14px 15px;min-height:108px;border-radius:10px;position:relative}
+.phase:not(:first-child)::before{content:"";display:block;width:6px;height:6px;border-top:2px solid #35897e;border-right:2px solid #35897e;position:absolute;left:-11px;top:48%;transform:rotate(45deg)}
+.phase small{font-weight:700;color:var(--teal);font-size:13px}
+.phase p{font-size:15px;line-height:1.55;margin-top:5px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14.5px}
+th{background:#eaf3f5;color:#284d57;font-weight:700}td,th{padding:10px 12px;vertical-align:top}td{border-bottom:1px solid var(--edge)}td:first-child{font-weight:700;color:var(--teal);width:25%}td:nth-child(2){width:35%}
+.hint{color:var(--gray);font-size:14.5px;margin-top:12px}
+.links{display:flex;align-items:center;gap:18px;margin-top:14px}
+</style>
+</head><body>
+<section class="paper">
+<header><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#106c64"/><path d="M7.5 8h13m-13 6H14m-6.5 6h5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="m16.5 18 2.5 2.5 4.3-6" stroke="#ceef7c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Leantime<span>TEAM MCP  /  SKILL</span></div><div class="page-num">01 <em>/ 03</em></div></header>
+<main><div class="eyebrow">初次连接　/　Windows</div><h1>用 AI 查我的本周待办</h1><p class="lede">Skill 会引导你把想法写成计划。接入团队 MCP 后，AI 可以按你本人的权限查进度、更新任务。第一次使用，建议先核对一件你知道答案的事。</p><div class="dark"><div class="label">连接后，复制这句话 <span>只读查询</span></div><blockquote>“我本周负责的任务里，哪些还没完成？请按到期日排序，标出需要别人先完成的工作。不要修改任何内容。”</blockquote></div>
+<h2>看一眼解压后的文件夹</h2>
+<div class="cards">
+<div class="card"><h3>有 <code>Setup.cmd</code></h3><p>这是管理员发的内网包，已经包含 Skill 和连接工具。按下面三步操作。</p></div>
+<div class="card"><h3>只有 <code>SKILL.md</code> 和参考资料</h3><p>这是 <a href="https://github.com/andyMemory/leantime-team-skill/releases/latest">GitHub 通用包</a>，可先整理草稿。要查实时数据，请向管理员领取内网包或按<a href="https://github.com/andyMemory/leantime-team-skill/blob/main/docs/setup.md">通用说明</a>连接。</p></div>
+</div>
+<h2>用内网包连接本人的账号</h2>
+<ol class="steps">
+<li class="step"><span class="number">1</span><div><h3>连接内网，完整解压</h3><p>把原包解压到本机固定目录。准备 <a href="https://nodejs.org/en/download">Node.js 24.x</a>，至少 24.5。在终端用 <code>node -v</code> 查看版本。</p></div></li>
+<li class="step"><span class="number">2</span><div><h3>为这台电脑创建个人令牌</h3><p>登录团队的 Leantime HTTPS 网页。点右上角个人菜单，进入「账户设置 → 个人访问令牌 → 创建令牌」。双击 <code>Setup.cmd</code>，只在本机隐藏输入框粘贴令牌。</p></div></li>
+<li class="step"><span class="number">3</span><div><h3>核对身份，再打开 AI 助手</h3><p>姓名和范围都正确才输入 <code>Y</code>。双击 <code>Check.cmd</code> 复查。1.1 版应能发现 26 个工具。接下来按第 2 页选客户端，新开会话，试试页首的提问。</p></div></li>
+</ol>
+<div class="aside"><b>姓名或权限不对时先停下。</b> 联系管理员核对账号和项目成员关系。不要把令牌发到群里、贴给 AI，也不要把已经绑定的目录转发给同事。</div></main>
+<footer><a href="https://github.com/andyMemory/leantime-team-skill">github.com/andyMemory/leantime-team-skill</a><span>快速开始 · 1.1　<i class="on"></i><i class=""></i><i class=""></i></span></footer>
+</section>
+<section class="paper">
+<header><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#106c64"/><path d="M7.5 8h13m-13 6H14m-6.5 6h5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="m16.5 18 2.5 2.5 4.3-6" stroke="#ceef7c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Leantime<span>TEAM MCP  /  SKILL</span></div><div class="page-num">02 <em>/ 03</em></div></header>
+<main><div class="eyebrow">选择客户端　/　接入方式</div><h1>常用 AI 工具怎么接入</h1><p class="lede">已经完成内网包绑定，推荐从 Codex CLI 开始。如果暂时只想整理计划，用 Skill 就能先写草稿。下面标明了各工具实际验证到哪一步。</p><div class="clients">
+<div class="client"><strong>Codex CLI <mark>已识别 Skill 和 26 个工具</mark></strong><p>安装并登录 Codex CLI，双击 <code>Start-Codex.cmd</code>。输入 <code>$leantime-team</code>，选择「Leantime 项目协作」，再问本周待办。</p></div>
+<div class="client"><strong>DeepSeek Harness（DSH）<mark>已连接并发现 26 个工具</mark></strong><p>使用已配置模型的本地 DSH。进入包内的 <code>workspace</code> 文件夹，在终端运行<a href="https://github.com/andyMemory/leantime-team-skill/blob/main/docs/quickstart.md">快速开始里的 DSH 命令</a>，载入「连接示例」中的 <code>dsh.yml</code>。这一步要在本机执行。</p></div>
+<div class="client"><strong>WorkBuddy <mark class="pending">有配置方法，内网连接待验证</mark></strong><p>从「插件 → MCP 服务器 → 配置 MCP」合入「连接示例」中的 <code>workbuddy.json</code>，保留已有连接。再通过「技能 → 添加技能 → 上传技能」选择通用 Skill 压缩包。</p></div>
+<div class="client"><strong>豆包工作 <mark class="skill">可先试用 Skill 整理草稿</mark></strong><p>在技能管理中试用本地 Skill 文件。可以先梳理目标和验收条件。内网 MCP 直连尚未验证，查实际任务或保存修改时，请切回已接入的客户端。</p></div>
+</div>
+<h2>连上后，试试这两句话</h2>
+<div>
+<div class="prompt"><b>更新一项进展</b><span>把这项任务改为进行中，补充“已整理首轮数据”。保留排期，先给我看预览。</span></div>
+<div class="prompt"><b>准备下个版本</b><span>找出已有的研发目标，问清目标值和验证方法，再拆里程碑、主责、时间和验收标准。只出草稿。</span></div>
+</div>
+<div class="aside"><b>连接正常，助手仍看不到工具？</b> 先新开会话并检查加载的连接。移动过内网包的目录，请运行 <code>Config.cmd</code> 重新生成配置。<a href="https://github.com/andyMemory/leantime-team-skill/blob/main/docs/quickstart.md">查看各客户端配置与排查步骤</a></div></main>
+<footer><a href="https://github.com/andyMemory/leantime-team-skill">github.com/andyMemory/leantime-team-skill</a><span>快速开始 · 1.1　<i class=""></i><i class="on"></i><i class=""></i></span></footer>
+</section>
+<section class="paper">
+<header><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#106c64"/><path d="M7.5 8h13m-13 6H14m-6.5 6h5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="m16.5 18 2.5 2.5 4.3-6" stroke="#ceef7c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Leantime<span>TEAM MCP  /  SKILL</span></div><div class="page-num">03 <em>/ 03</em></div></header>
+<main><div class="eyebrow">日常操作　/　权限与反馈</div><h1>从研发目标拆到自己的任务</h1><p class="lede">同一方向发新版本，可以沿用已有目标，增加带版本号的里程碑，再拆出可验收的主任务。以虚构的采样测试为例。</p><div class="flow">
+<div class="phase"><small>01　目标</small><p>连续采样 30 分钟<br>丢帧率低于 0.5%</p></div>
+<div class="phase"><small>02　里程碑</small><p>V1.2 样件验证<br>通过三轮复测</p></div>
+<div class="phase"><small>03　主任务</small><p>完成复测并提交<br>三轮测试记录</p></div>
+<div class="phase"><small>04　子任务</small><p>复核异常样本<br>标出异常原因</p></div>
+</div>
+<h2>团队 MCP 会检查哪些权限</h2>
+<table><thead><tr><th>想做的事</th><th>谁可以办理</th><th>操作后会发生什么</th></tr></thead><tbody>
+<tr><td>更新已有任务</td><td>这条任务的当前主责</td><td>核对预览，确认保存后再查任务。其他人的任务不能代改。</td></tr>
+<tr><td>拆子任务</td><td>未完成主任务的当前主责</td><td>本人确认即可。转交主任务时，子任务仍归各自主责。</td></tr>
+<tr><td>新建主任务</td><td>有规划权的负责人在授权范围内直接建。普通成员可申请本人负责的主任务。</td><td>申请由对应方向负责人或项目经理审批，不能自批。通过后系统创建任务，回查新任务编号。</td></tr>
+<tr><td>申请改期</td><td>需要改期审批时，由任务主责提出，项目经理核准。</td><td>批准后，仍需由原申请人按获批日期确认执行。提交后再核对排期。</td></tr>
+</tbody></table>
+<p class="hint">从网页操作时，权限由网页角色和启用的插件决定。点开原看板的任务标题，检查「分派给」和可编辑字段。<a href="https://github.com/andyMemory/leantime-team-skill/blob/main/docs/web-tasks.md">网页操作</a>　·　<a href="https://github.com/andyMemory/leantime-team-skill/blob/main/docs/permissions.md">任务权限与审批</a></p>
+<div class="dark"><div class="label">遇到问题或有建议</div><p>提交超时先查原回执，避免重复操作。反馈时请写明客户端与版本、操作步骤、预期和实际结果。Issue 公开可见，只用虚构例子，勿附令牌、内网地址、真实资料或截图。</p><div class="links"><a href="https://github.com/andyMemory/leantime-team-skill/issues/new?template=feedback.yml">在 GitHub 提 Issue →</a><a href="https://github.com/andyMemory/leantime-team-skill/issues">查看已有反馈</a></div></div></main>
+<footer><a href="https://github.com/andyMemory/leantime-team-skill">github.com/andyMemory/leantime-team-skill</a><span>快速开始 · 1.1　<i class=""></i><i class=""></i><i class="on"></i></span></footer>
+</section>
+</body></html>
